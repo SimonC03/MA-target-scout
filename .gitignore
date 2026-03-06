@@ -1,0 +1,20 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv/
+
+# Ignorera all data (vi vill inte pusha stora CSV-filer eller känslig info till GitHub)
+data/
+
+# Ignorera sparade Machine Learning-modeller (dessa filer blir ofta stora)
+*.pkl
+*.joblib
+
+# Ignorera miljövariabler (där du senare kan lägga API-nycklar etc.)
+.env
