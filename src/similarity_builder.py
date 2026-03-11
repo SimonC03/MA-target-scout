@@ -19,6 +19,10 @@ GAMLA_KOLUMNNAMN = {
     "Year_Founded": "Grundat_Aar",
     "Employees": "Antal_Anstaellda",
     "Founder_Led": "Grundarlett",
+    "Omsättning_MSEK": "Omsaettning_MSEK",
+    "Återkommande_Intäkter_Andel": "Aaterkommande_Intaekter_Andel",
+    "Tillväxttakt": "Tillvaexttakt",
+    "Antal_Anställda": "Antal_Anstaellda",
 }
 
 OBLIGATORISKA_KOLUMNER = [
@@ -45,7 +49,7 @@ def normalisera_kolumner(df: pd.DataFrame) -> pd.DataFrame:
     if saknade:
         saknade_text = ", ".join(saknade)
         raise ValueError(
-            "Datafilen saknar kolumner som kravs for indexbygget. "
+            "Datafilen saknar kolumner som krävs för indexbygget. "
             f"Saknade kolumner: {saknade_text}"
         )
 
@@ -78,14 +82,14 @@ def bygg_likhetsindex() -> None:
 
     vektorer = preprocessor.fit_transform(df)
 
-    print("3/3 Tranar likhetsmodellen...")
+    print("3/3 Tränar likhetsmodellen...")
     nn_model = NearestNeighbors(n_neighbors=10, metric="cosine")
     nn_model.fit(vektorer)
 
     os.makedirs("data/processed", exist_ok=True)
     joblib.dump(preprocessor, "data/processed/preprocessor.joblib")
     joblib.dump(nn_model, "data/processed/knn_model.joblib")
-    print("Klart. Modellerna ar sparade i data/processed")
+    print("Klart. Modellerna är sparade i data/processed")
 
 
 if __name__ == "__main__":

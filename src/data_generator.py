@@ -12,30 +12,30 @@ random.seed(42)
 
 BRANSCHER = [
     "Industriell automation",
-    "Floedes- och processteknik",
+    "Flödes- och processteknik",
     "Energi och vatten",
     "Elektrifiering",
-    "Programvara som tjaenst",
+    "Programvara som tjänst",
     "E-handel",
-    "Haelsovaerd",
+    "Hälsovård",
     "Fastigheter",
 ]
 
 BRANSCHFOKUS = {
     "Industriell automation": ["processeffektivitet", "styrsystem", "serviceavtal"],
-    "Floedes- och processteknik": ["pumpar och ventiler", "energianvaendning", "underhaall"],
-    "Energi och vatten": ["infrastruktur", "driftstabilitet", "laangsiktiga kontrakt"],
-    "Elektrifiering": ["naetanslutning", "effektbalansering", "installationsprojekt"],
-    "Programvara som tjaenst": ["abonnemangsaffaer", "produktutveckling", "churn-kontroll"],
+    "Flödes- och processteknik": ["pumpar och ventiler", "energianvändning", "underhåll"],
+    "Energi och vatten": ["infrastruktur", "driftstabilitet", "långsiktiga kontrakt"],
+    "Elektrifiering": ["nätanslutning", "effektbalansering", "installationsprojekt"],
+    "Programvara som tjänst": ["abonnemangsaffärer", "produktutveckling", "churn-kontroll"],
     "E-handel": ["kundanskaffning", "returlogistik", "marginalstyrning"],
-    "Haelsovaerd": ["kvalitetssystem", "patientsaekerhet", "regulatorisk uppfoeljning"],
-    "Fastigheter": ["foervaltning", "energirenovering", "hyresgaestrelationer"],
+    "Hälsovård": ["kvalitetssystem", "patientsäkerhet", "regulatorisk uppföljning"],
+    "Fastigheter": ["förvaltning", "energirenovering", "hyresgästrelationer"],
 }
 
 BESKRIVNINGSMALLAR = [
-    "Bolaget aer verksamt inom {bransch} och fokuserar pa {fokus}.",
-    "Verksamheten finns i {bransch} med tydligt fokus pa {fokus}.",
-    "Teamet arbetar inom {bransch}, framfoer allt med {fokus}.",
+    "Bolaget är verksamt inom {bransch} och fokuserar på {fokus}.",
+    "Verksamheten finns i {bransch} med tydligt fokus på {fokus}.",
+    "Teamet arbetar inom {bransch}, framför allt med {fokus}.",
 ]
 
 
@@ -44,9 +44,9 @@ def skapa_beskrivning(bransch: str) -> str:
     mall = random.choice(BESKRIVNINGSMALLAR)
     tillaegg = random.choice(
         [
-            "Har en stabil kundbas och aaterkommande foersaeljning.",
-            "Vaexer framfoer allt genom laangsiktiga kundrelationer.",
-            "Kombinerar projektintaekter med service- och supportavtal.",
+            "Har en stabil kundbas och återkommande försäljning.",
+            "Växer framför allt genom långsiktiga kundrelationer.",
+            "Kombinerar projektintäkter med service- och supportavtal.",
         ]
     )
     return f"{mall.format(bransch=bransch.lower(), fokus=fokus)} {tillaegg}"
@@ -65,12 +65,12 @@ def skapa_fiktiva_bolag(antal_bolag: int = 10_000) -> None:
         grundat_aar = random.randint(1970, 2021)
         grundarlett = random.choice([True, False])
 
-        if bransch == "Programvara som tjaenst":
+        if bransch == "Programvara som tjänst":
             bruttomarginal = round(np.random.uniform(0.60, 0.95), 3)
             ebitda_marginal = round(np.random.uniform(-0.20, 0.25), 3)
             aaterkommande_intaekter_andel = round(np.random.uniform(0.70, 0.99), 3)
             antal_anstaellda = int(omsaettning_msek / 1.5)
-        elif bransch in ["Industriell automation", "Floedes- och processteknik"]:
+        elif bransch in ["Industriell automation", "Flödes- och processteknik"]:
             bruttomarginal = round(np.random.uniform(0.30, 0.55), 3)
             ebitda_marginal = round(np.random.uniform(0.08, 0.25), 3)
             aaterkommande_intaekter_andel = round(np.random.uniform(0.10, 0.40), 3)

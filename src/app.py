@@ -16,6 +16,10 @@ GAMLA_KOLUMNNAMN = {
     "Year_Founded": "Grundat_Aar",
     "Employees": "Antal_Anstaellda",
     "Founder_Led": "Grundarlett",
+    "Omsättning_MSEK": "Omsaettning_MSEK",
+    "Återkommande_Intäkter_Andel": "Aaterkommande_Intaekter_Andel",
+    "Tillväxttakt": "Tillvaexttakt",
+    "Antal_Anställda": "Antal_Anstaellda",
 }
 
 OBLIGATORISKA_KOLUMNER = [

@@ -24,10 +24,10 @@ Syftet är att få fram en kort lista med kandidater som är relevanta utifrån 
 
 ## Kom igång
 
-1. Installera beroenden:
+1. Installera beroenden (valfritt om du kör `main.py`):
 
 ```bash
-pip install .
+pip install -r requirements.txt
 ```
 
 2. Kör hela flödet:
@@ -36,11 +36,12 @@ pip install .
 python main.py
 ```
 
-Detta gör tre saker i ordning:
+Detta gör fyra saker i ordning:
 
-1. Skapar testdata i `data/raw/synthetic_companies.csv`
-2. Bygger och sparar modeller i `data/processed/`
-3. Startar Streamlit-appen
+1. Installerar beroenden från `requirements.txt`
+2. Skapar testdata i `data/raw/synthetic_companies.csv`
+3. Bygger och sparar modeller i `data/processed/`
+4. Startar Streamlit-appen
 
 ## Köra stegvis
 
